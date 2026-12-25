@@ -1,0 +1,19 @@
+# Maintainer: minervarr
+# Builds from the local source tree (two folders above this file).
+pkgname=inkscape-typography-styles
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Inkscape extension: manage installed fonts and named text styles'
+arch=('any')
+license=('GPL-3.0-or-later')
+depends=('inkscape' 'gtk3' 'python-gobject' 'fontconfig')
+
+package() {
+  local root="$startdir/../.."
+  local dest="$pkgdir/usr/share/inkscape/extensions/presentaciones-tipografia"
+  install -d "$dest/presentacion" "$dest/data"
+  install -m644 "$root/tipografia.inx" "$root/tipografia.py" "$dest/"
+  install -m644 "$root"/presentacion/*.py "$dest/presentacion/"
+  install -m644 "$root/data/defaults.json" "$dest/data/"
+  install -Dm644 "$root/COPYING" "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+}

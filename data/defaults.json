@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "font_groups": [],
+  "styles": [
+    {
+      "id": "sty_titulo",
+      "name": "Título",
+      "font_family": "sans-serif",
+      "font_size": 64.0,
+      "unit": "px",
+      "font_weight": 700,
+      "font_style": "normal",
+      "line_height": 1.1,
+      "letter_spacing": 0.0,
+      "fill": "#111827",
+      "fill_opacity": 1.0
+    },
+    {
+      "id": "sty_subtitulo",
+      "name": "Subtítulo",
+      "font_family": "sans-serif",
+      "font_size": 36.0,
+      "unit": "px",
+      "font_weight": 500,
+      "font_style": "normal",
+      "line_height": 1.2,
+      "letter_spacing": 0.0,
+      "fill": "#374151",
+      "fill_opacity": 1.0
+    },
+    {
+      "id": "sty_cuerpo",
+      "name": "Cuerpo",
+      "font_family": "serif",
+      "font_size": 32.0,
+      "unit": "px",
+      "font_weight": 400,
+      "font_style": "normal",
+      "line_height": 1.5,
+      "letter_spacing": 0.0,
+      "fill": "#1f2937",
+      "fill_opacity": 1.0
+    },
+    {
+      "id": "sty_cita",
+      "name": "Cita",
+      "font_family": "serif",
+      "font_size": 40.0,
+      "unit": "px",
+      "font_weight": 400,
+      "font_style": "italic",
+      "line_height": 1.4,
+      "letter_spacing": 0.0,
+      "fill": "#4b5563",
+      "fill_opacity": 1.0
+    },
+    {
+      "id": "sty_pie",
+      "name": "Pie",
+      "font_family": "sans-serif",
+      "font_size": 18.0,
+      "unit": "px",
+      "font_weight": 300,
+      "font_style": "normal",
+      "line_height": 1.2,
+      "letter_spacing": 0.0,
+      "fill": "#6b7280",
+      "fill_opacity": 1.0
+    }
+  ]
+}
