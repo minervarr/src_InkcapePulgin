@@ -1,0 +1,30 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[margin=2.2cm]{geometry}\usepackage{enumitem}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{ESSENCE --- src\_InkscapeTypographyPlugin}\date{2026-12-26}\author{}
+\begin{document}\maketitle
+\section*{What it is}
+An Inkscape extension (menu Extensions $>$ Presentaciones $>$ Tipograf\'ia y estilos) that lists the installed font families, keeps user groups of fonts and named text styles, previews and applies a style to the selected text and updates every text tagged with a style.
+
+\section*{Inside (the whole repository is the essential part)}
+\begin{itemize}[nosep]
+\item \code{tipografia.inx}: manifest Inkscape reads to register the effect. \code{tipografia.py}: entry point (\code{inkex.EffectExtension}).
+\item \code{presentacion/} \emph{(code, not documentation)}: the presentation module of the plugin: \code{apply} (style to SVG text), \code{fonts} (fontconfig listing and font import), \code{store} (library of groups/styles, JSON), \code{paths} (config dirs), \code{dialog} (GTK3 window).
+\item \code{data/defaults.json}: default library. \code{LICENSE}, \code{COPYING}: GPL-3.0-or-later.
+\end{itemize}
+
+\section*{Outside, and why}
+\code{install.sh} and the Arch \code{PKGBUILD} (packaging), the unit tests and their fixture: \code{test\_InkscapeTypographyPlugin}. Manual and README: \code{doc\_InkscapeTypographyPlugin}. No platform repo: it is an extension loaded by Inkscape, not a public application of its own.
+
+\section*{Decision: it stays Python}
+Inkscape loads an extension by running the \code{<script interpreter="python">} named in the \code{.inx} and imports the \code{inkex} Python module. A C++ port is therefore not possible for this repository. This is the one documented exception to ``C++ everywhere''; if the author wants C++ everywhere, only a different product (a native Inkscape plugin or a standalone program) could replace it. Python code here is thin glue over the SVG and the dialog.
+
+\section*{Platform needs}
+Nothing platform specific in the code: the profile folder is taken from \code{INKSCAPE\_PROFILE\_DIR} or the OS default (\code{paths.py}); Linux, macOS and Windows use the same files. Runtime: Inkscape 1.x (\code{inkex}), GTK3 with \code{python-gobject}, fontconfig. No bundled libraries.
+
+\section*{How to embed / install}
+Copy \code{tipografia.inx}, \code{tipografia.py}, \code{presentacion/*.py}, \code{data/}, \code{LICENSE}, \code{COPYING} into a folder inside Inkscape's \code{extensions} directory (profile or \code{/usr/share/inkscape/extensions}). \code{test\_}'s \code{install.sh} does it for the user profile.
+
+\section*{License}
+GPL-3.0-or-later (kept as the original author chose; not changed to AGPL because the project is an Inkscape extension, itself GPL).
+\end{document}
